@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#17181C</color>
+    <color name="icon_bg">#2F6BFF</color>
+
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#4C8DFF</item>
+        <item name="android:colorPrimary">#22242A</item>
+        <item name="android:colorPrimaryDark">#17181C</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+</resources>

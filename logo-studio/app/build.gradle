@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.logostudio'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.logostudio'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Conventional, non-secret debug key (alias androiddebugkey, password "android"),
+        // committed on purpose so every build is signed the same and updates install over
+        // the previous APK. Not suitable for publishing to a store.
+        debug {
+            storeFile rootProject.file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // ./gradlew testDebugUnitTest -Plogo.out=/some/dir writes review pictures there
+                if (project.hasProperty('logo.out')) {
+                    systemProperty 'logo.out', project.property('logo.out')
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16'
+}
